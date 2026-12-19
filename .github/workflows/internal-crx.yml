@@ -25,7 +25,7 @@ jobs:
 
     steps:
       - name: リポジトリを取得
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -39,7 +39,7 @@ jobs:
           fi
 
       - name: Node.js を用意
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
 
@@ -119,7 +119,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: artifact として保存
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: lgpwmng-release-files
           path: |
@@ -137,7 +137,7 @@ jobs:
 
     steps:
       - name: artifact を取得
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: lgpwmng-release-files
           path: dist
