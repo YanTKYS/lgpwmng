@@ -357,6 +357,17 @@ test('docs/privacy.html は PRIVACY.md から生成した内容と一致する',
   );
 });
 
+test('公開ドキュメントの HTML すべてに、外部依存のない favicon が設定されている', () => {
+  const pages = readdirSync(join(ROOT, 'docs')).filter((name) => name.endsWith('.html'));
+  assert.ok(pages.length >= 5, '公開 HTML が見つかりません');
+  for (const name of pages) {
+    const html = read(`docs/${name}`);
+    const match = html.match(/<link rel="icon" type="image\/svg\+xml" href="(data:image\/svg\+xml,[^"]+)">/);
+    assert.ok(match, `docs/${name} に SVG data URI の favicon がありません`);
+    assert.ok(!/(https?:)?\/\/(?!www\.w3\.org\/2000\/svg)/.test(decodeURIComponent(match[1]).replace('data:image/svg+xml,', '')), `docs/${name} の favicon が外部を参照しています`);
+  }
+});
+
 test('申告するデータ種別が申告案・チェックリスト・Privacy Policy で一致する', () => {
   // 申告・Privacy Policy・実際の挙動が食い違うとポリシー違反になり得るため、
   // 資料側の記載がずれないようにしておく。

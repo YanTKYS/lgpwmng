@@ -19,6 +19,9 @@ export const REPO_ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 export const SOURCE_PATH = 'PRIVACY.md';
 export const OUTPUT_PATH = 'docs/privacy.html';
 
+/** タブ・ブックマーク用の favicon（拡張機能のアイコンと同じ意匠。外部依存なしの SVG data URI）。 */
+const FAVICON_LINK = `<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b64c4'/%3E%3Cpath d='M10.5 14.5v-3.5a5.5 5.5 0 0 1 11 0v3.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Crect x='7' y='14' width='18' height='12.5' rx='2.5' fill='%23fff'/%3E%3Ccircle cx='16' cy='19.2' r='1.9' fill='%231b64c4'/%3E%3Crect x='15' y='19.5' width='2' height='3.7' rx='1' fill='%231b64c4'/%3E%3C/svg%3E">`;
+
 const REPO_BLOB = 'https://github.com/YanTKYS/lgpwmng/blob/main/';
 
 /** この行が現れたら、続く 1 ブロックを HTML 版から除く（リポジトリ内でだけ意味のある案内）。 */
@@ -218,6 +221,7 @@ export function renderPrivacyPage(markdown) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index, follow">
 <title>lgpwmng プライバシーポリシー</title>
+${FAVICON_LINK}
 <style>
 ${PAGE_STYLE}
 </style>
